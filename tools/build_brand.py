@@ -334,6 +334,31 @@ SPACECAT = """
 .....KKKKK..KKKKK.....
 """
 
+# ---- House robot: a general helper critter (not the table-symbol robot) ----
+# Holds a padlock. Fits doors, locking up, closing time, anything mechanical.
+BOT = """
+.......YY.............
+.......KK.............
+..KKKKKKKKKKKK........
+..KssssssssssK...KKKK.
+..KsKKKKKKKKsK..K....K
+.KKsKNNKKNNKsKK.K....K
+.KSsKNNKKNNKsSK.KKKKKK
+.KKsKKKKKKKKsKK.KYYYYK
+..KssssssssssK..KYYKYK
+..KsssKKKKsssK..KYYKYK
+..KKKKKKKKKKKK..KYYYYK
+.....KSSSSK.....KKKKKK
+...KKKKKKKKKK.....KSK.
+.KKSSSSSSSSSSKKKKKKSK.
+KSKSSRSYSNSSSSSSSSSSK.
+KSKSSSSSSSSSSKKKKKKKK.
+.KKSSSSSSSSSSK........
+..KKKKKKKKKKKK........
+....KSSK.KSSK.........
+...KKKKK.KKKKK........
+"""
+
 # ---- Table symbols (signs/tables) ----
 KITTY = """
 .K............K.
@@ -494,6 +519,7 @@ def build_sprites():
     write("brand/illustrations/sparkle-white.svg", sprite_svg(SPARKLE, colors=white))
     write("brand/illustrations/hex-pixel.svg", sprite_svg(HEX_PIXEL))
     write("brand/illustrations/spacecat.svg", sprite_svg(SPACECAT))
+    write("brand/illustrations/bot.svg", sprite_svg(BOT))
     for name, art in TABLE_SPRITES.items():
         write(f"brand/illustrations/{name}.svg", sprite_svg(art))
 
