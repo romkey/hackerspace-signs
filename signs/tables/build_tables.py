@@ -61,11 +61,27 @@ SIGN = """<main class="sign" data-family="wayfinding">
   <footer class="sign-footer">
     <img class="mark" src="../../brand/logo/ctrlh-mark.svg" alt="">
     <span>PDX Hackerspace &middot; CTRL-H</span>
-    <span class="right">wayfinding / table-{coord}</span>
+    <span class="right">wayfinding / table-{coord} &middot; <time class="sign-date"></time><br>github.com/romkey/hackerspace-signs</span>
+    <img class="repo-qr" src="../../templates/qr-repo.svg" alt="QR code: github.com/romkey/hackerspace-signs">
   </footer>
 </main>
 """
-FOOT = "</body>\n</html>\n"
+FOOT = "<script src=\"../../templates/sign.js\"></script>\n</body>\n</html>\n"
+
+
+
+def write_if_changed(path, text):
+    """Write text to path only if it differs, so an unchanged sign keeps its
+    modification time (the date in its footer, see templates/sign.js)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() == text:
+                return False
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return True
 
 
 def main():
@@ -73,16 +89,13 @@ def main():
     for coord, name, symbol in TABLES:
         assert os.path.exists(os.path.join(ROOT, "brand/illustrations", f"{symbol}.svg")), symbol
         bands = [RESISTOR_BANDS[int(d)] for d in coord.split("-")]
-        with open(os.path.join(HERE, f"resistor-{coord}.svg"), "w") as f:
-            f.write(resistor_svg(bands).strip() + "\n")
+        write_if_changed(os.path.join(HERE, f"resistor-{coord}.svg"), resistor_svg(bands).strip() + "\n")
         sign = SIGN.format(coord=coord, name=name, symbol=symbol)
         pages.append(sign)
-        with open(os.path.join(HERE, f"table-{coord}.html"), "w") as f:
-            f.write(HEAD.format(title=f"Table {coord}: {name}") + sign + FOOT)
-        print(f"wrote table-{coord}.html")
-    with open(os.path.join(HERE, "all-tables.html"), "w") as f:
-        f.write(HEAD.format(title="All tables") + "\n".join(pages) + FOOT)
-    print("wrote all-tables.html")
+        written = write_if_changed(os.path.join(HERE, f"table-{coord}.html"), HEAD.format(title=f"Table {coord}: {name}") + sign + FOOT)
+        print(f"%s table-{coord}.html" % ("wrote" if written else "unchanged"))
+    written = write_if_changed(os.path.join(HERE, "all-tables.html"), HEAD.format(title="All tables") + "\n".join(pages) + FOOT)
+    print("%s all-tables.html" % ("wrote" if written else "unchanged"))
 
 
 if __name__ == "__main__":

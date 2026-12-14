@@ -130,7 +130,7 @@ Every sign uses the same skeleton (`templates/sign.css`):
 │                                  │
 │  ┌ confirm / key action ┐  👾    │  .row-end: last block + critter column
 ├──────────────────────────────────┤
-│ ^H PDX HACKERSPACE · CTRL-H   id │  footer: sign id on the right
+│ ^H PDX HACKERSPACE · CTRL-H  id ▦│  footer: sign id, date, repo URL, QR
 └──────────────────────────────────┘
 ```
 
@@ -142,6 +142,16 @@ Every sign uses the same skeleton (`templates/sign.css`):
   sign*, use `topic / name` instead. The bin labels read `bins / glass-yellow`, not
   `green / bins-glass`, because "green" there would be the family, a bin and an LED at once.
   The family is still set with `data-family`; it just isn't the thing printed.
+- **The footer's right end** reads `id · date` over the repo URL, with a small QR code to the
+  repo beside them, so a sign found on a wall can be traced to its source and checked against
+  the current version. Copy the footer from `templates/sign-template.html` and leave its parts
+  as they are: `<time class="sign-date">` stays empty, because `templates/sign.js` fills it
+  with the HTML file's last-modified date (`tools/render.sh` passes it in, and CI sets each
+  file's date from its last commit). The build scripts only rewrite a sign whose HTML
+  changed, so rebuilding doesn't move the other signs' dates. The QR is `templates/qr-repo.svg`, made with
+  `tools/make_qr.py HTTPS://GITHUB.COM/ROMKEY/HACKERSPACE-SIGNS templates/qr-repo.svg 0`.
+  The capitals fit a smaller code (29 modules), small enough to scan at 0.56 in. GitHub
+  ignores case in the URL.
 - Small labels (table tents, machine tags) keep the header colour band and the trail, and drop the footer.
 
 **Landscape sort cards** (`signs/bins`, `.sign.landscape`) are the bin-label variant: title and
@@ -321,6 +331,6 @@ The same design has to survive the laser, the CNC, the embroidery machine and th
 - [ ] Single colours carry meaning *and* are paired with words or icons.
 - [ ] Body text ≥ 24 pt, Atkinson Hyperlegible.
 - [ ] No em dashes, no emoji, no AI tells (§8.1). Read it aloud.
-- [ ] Footer has the sign id.
+- [ ] Footer has the sign id, date and repo QR.
 - [ ] Safety signs: no jokes in the text, ANSI-style header (`.safety-header.danger|warning|caution|notice`).
 - [ ] Rendered with `tools/render.sh` and checked the PNG.

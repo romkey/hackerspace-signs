@@ -11,7 +11,7 @@ Signs, labels and posters for PDX Hackerspace, plus the design system they share
 
 **[DESIGN.md](DESIGN.md) is the design language.** Read it before making or changing a sign.
 In short: ink header with the `^H` mark → rainbow trail → one big plain message on warm
-paper → one pixel critter in its own corner → footer with the sign id.
+paper → one pixel critter in its own corner → footer with the sign id, date and a QR code back to this repo.
 
 ## Layout
 
@@ -24,7 +24,7 @@ paper → one pixel critter in its own corner → footer with the sign id.
 | [`brand/patterns/`](brand/patterns) | Rainbow trail, honeycomb |
 | [`brand/mural/`](brand/mural) | Photo of the Nyan mural |
 | [`brand/reference/`](brand/reference) | The badge as built: LED, metal, patch, plywood |
-| [`templates/`](templates) | `sign.css` layout and `sign-template.html` starter |
+| [`templates/`](templates) | `sign.css` layout, `sign-template.html` starter, `sign.js` (footer date) and `qr-repo.svg` (footer QR) |
 | [`signs/`](signs) | Finished signs, one folder per topic (HTML source + PDF + PNG) |
 | [`tools/`](tools) | `build_brand.py` regenerates brand SVGs, `render.sh` makes PDF/PNG, `lint_signs.py`, `lint_docs.py` and `check_pdfs.py` are the checks CI runs |
 
@@ -50,7 +50,7 @@ that are easy to miss.
 
 | Check | What it catches |
 |---|---|
-| `python3 tools/lint_signs.py` | A sign that skips `tokens.css`/`sign.css`, has no family or an invented one, hard-codes a hex colour, points at art that isn't there, still carries template placeholder text, has no rendered PDF/PNG beside it, or is missing from the table below |
+| `python3 tools/lint_signs.py` | A sign that skips `tokens.css`/`sign.css`, has no family or an invented one, has a footer without its date or repo QR, hard-codes a hex colour, points at art that isn't there, still carries template placeholder text, has no rendered PDF/PNG beside it, or is missing from the table below |
 | the same lint, on the copy | The mechanical [no-AI-tells](DESIGN.md) rules on sign copy: em dashes, semicolons, emoji, `(s)` plurals, `Note:` labels, and the words we don't print |
 | `python3 tools/lint_docs.py` | The dash, emoji and word rules on the repo's own writing (Markdown here and under `.claude/skills`, plus build-script docstrings), which is where the next sign gets its wording |
 | `python3 tools/build_brand.py` + `git diff` | A hand-edited SVG in `brand/`. Those are generated, so edit `build_brand.py` instead |

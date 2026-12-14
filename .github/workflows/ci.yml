@@ -48,6 +48,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Full history, so each sign's file date can be set from its last commit.
+          fetch-depth: 0
+
+      - name: Give each sign its last commit's date as its file date
+        # A fresh checkout dates every file now. The footer date is the HTML
+        # file's last-modified date (tools/render.sh), so restore it from git.
+        run: |
+          for f in signs/*/*.html; do
+            touch -d "$(git log -1 --format=%cI -- "$f")" "$f"
+          done
 
       - uses: actions/setup-python@v6
         with:

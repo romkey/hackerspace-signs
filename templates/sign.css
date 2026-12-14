@@ -133,7 +133,15 @@ ul.led-list li img { height: 0.7in; flex: none; margin-top: -0.1in; }
   text-transform: uppercase; color: var(--hs-muted);
 }
 .sign-footer .mark { height: 0.3in; color: var(--hs-ink); }
-.sign-footer .right { margin-left: auto; font-family: var(--hs-font-mono); text-transform: none; letter-spacing: 0; }
+.sign-footer .right {
+  margin-left: auto; text-align: right; line-height: 1.3;
+  font-family: var(--hs-font-mono); font-size: 10pt; text-transform: none; letter-spacing: 0;
+}
+/* Repo QR at the right end of the footer. The SVG has no quiet zone of its
+ * own, so the gap to the text, the space under the rule and the page margin
+ * are its quiet zone: keep each at least 4 modules (about 0.08 in). 29 modules
+ * at 0.56 in is about 0.5 mm a module, the smallest that scans reliably. */
+.sign-footer .repo-qr { width: 0.56in; height: 0.56in; flex: none; margin-left: 0.1in; }
 
 /* ---- Safety headers (ANSI Z535-style; content is never whimsical) ---- */
 .safety-header {
@@ -174,7 +182,8 @@ ul.led-list li img { height: 0.7in; flex: none; margin-top: -0.1in; }
 .sign.landscape .sign-header .kicker small { font-size: 14pt; }
 .sign.landscape .sign-header .accent-hex { width: 0.42in; height: 0.49in; }
 .sign.landscape .trail { height: 0.3in; }
-.sign.landscape .sign-footer { height: 0.55in; }
+.sign.landscape .sign-footer { height: 0.6in; }
+.sign.landscape .sign-footer .repo-qr { width: 0.5in; height: 0.5in; }
 .sign.landscape .title { font-size: 54pt; }
 .sign.landscape .sign-body { padding: 0.18in var(--hs-margin) 0.14in; }
 

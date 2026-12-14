@@ -2,7 +2,8 @@
 """Lint the signs against DESIGN.md's structural rules.
 
 Checks every signs/<topic>/*.html for the house layout: the shared stylesheets,
-a <main class="sign"> with a real family, a title, a footer, assets that exist
+a <main class="sign"> with a real family, a title, a footer with its date and
+repo QR, assets that exist
 on disk, colours that come from tokens (no raw hex), no leftover template
 placeholders, a committed PDF + PNG, and a mention in the README table.
 
@@ -84,6 +85,14 @@ def lint(path, readme):
                  % (fam, ", ".join(sorted(FAMILIES))))
     if "sign-footer" not in html:
         fail(path, "no sign-footer (every sign carries the footer and sign id)")
+    for cls, what in (('class="sign-date"', '<time class="sign-date">'),
+                      ('class="repo-qr"', '<img class="repo-qr">')):
+        if html.count(cls) != len(mains):
+            fail(path, "%s but %s in the footers (DESIGN.md §6)"
+                 % (plural(len(mains), "sign"), plural(html.count(cls), what)))
+    if os.path.join(ROOT, "templates/sign.js") not in {
+            os.path.normpath(os.path.join(here, m)) for m in REF.findall(html)}:
+        fail(path, "does not load templates/sign.js (it fills in the footer date)")
     title = TITLE.search(html)
     if not title or not title.group(1).strip():
         fail(path, "empty or missing <title>")

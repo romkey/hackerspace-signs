@@ -235,12 +235,28 @@ SIGN = """<main class="sign landscape" data-family="green" style="--bin: var({bi
   <footer class="sign-footer">
     <img class="mark" src="../../brand/logo/ctrlh-mark.svg" alt="">
     <span>PDX Hackerspace &middot; CTRL-H</span>
-    <span class="right">bins / {sign_id}</span>
+    <span class="right">bins / {sign_id} &middot; <time class="sign-date"></time><br>github.com/romkey/hackerspace-signs</span>
+    <img class="repo-qr" src="../../templates/qr-repo.svg" alt="QR code: github.com/romkey/hackerspace-signs">
   </footer>
 </main>
 """
 
-TAIL = "</body>\n</html>\n"
+TAIL = "<script src=\"../../templates/sign.js\"></script>\n</body>\n</html>\n"
+
+
+
+def write_if_changed(path, text):
+    """Write text to path only if it differs, so an unchanged sign keeps its
+    modification time (the date in its footer, see templates/sign.js)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            if fh.read() == text:
+                return False
+    except FileNotFoundError:
+        pass
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return True
 
 
 def items(rows):
@@ -263,12 +279,10 @@ def main():
         title = "%s bin: %s" % (b["bin_name"].split()[0], b["kicker"])
         body = render(b)
         everything.append(body)
-        with open(os.path.join(HERE, "%s.html" % b["slug"]), "w") as fh:
-            fh.write(HEAD.format(title=title) + body + TAIL)
-        print("wrote signs/bins/%s.html" % b["slug"])
-    with open(os.path.join(HERE, "all-bins.html"), "w") as fh:
-        fh.write(HEAD.format(title="CTRL-H bin labels") + "\n".join(everything) + TAIL)
-    print("wrote signs/bins/all-bins.html")
+        written = write_if_changed(os.path.join(HERE, "%s.html" % b["slug"]), HEAD.format(title=title) + body + TAIL)
+        print("%s signs/bins/%s.html" % ("wrote" if written else "unchanged", b["slug"]))
+    written = write_if_changed(os.path.join(HERE, "all-bins.html"), HEAD.format(title="CTRL-H bin labels") + "\n".join(everything) + TAIL)
+    print("%s signs/bins/all-bins.html" % ("wrote" if written else "unchanged"))
 
 
 if __name__ == "__main__":
