@@ -99,6 +99,7 @@ with your own before you print someone else's cat.
 | Server room door, outside: PULL | house | [`signs/server-room/outside-pull.pdf`](signs/server-room/outside-pull.pdf) |
 | Server room door, both sides, one per page | house | [`signs/server-room/all-door-signs.pdf`](signs/server-room/all-door-signs.pdf) (rebuild with `pdfunite signs/server-room/inside-push.pdf signs/server-room/outside-pull.pdf signs/server-room/all-door-signs.pdf`) |
 | Close and lock, any door (house robot) | house | [`signs/doors/close-and-lock.pdf`](signs/doors/close-and-lock.pdf) |
+| Rest room door: leave it open when not in use | house | [`signs/doors/rest-room.pdf`](signs/doors/rest-room.pdf) |
 | Table IDs (1-1 Ninja … 2-3-3 Alien), all in one PDF | wayfinding | [`signs/tables/all-tables.pdf`](signs/tables/all-tables.pdf) (one page per table; single files `table-<coord>.pdf`) |
 | Bin label: garbage (gray bin) | green | [`signs/bins/garbage.pdf`](signs/bins/garbage.pdf) |
 | Bin label: mixed recycling (blue bin) | green | [`signs/bins/recycling.pdf`](signs/bins/recycling.pdf) |
